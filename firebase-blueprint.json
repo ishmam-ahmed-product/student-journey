@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile information",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "description": "Unique student identifier" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "format": "email" },
+        "batch": { "type": "string" },
+        "department": { "type": "string" }
+      },
+      "required": ["studentId", "name"]
+    },
+    "Result": {
+      "title": "Result",
+      "description": "Academic result record for a specific semester/term",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "semester": { "type": "string" },
+        "gpa": { "type": "number" },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "string" },
+              "name": { "type": "string" },
+              "grade": { "type": "string" },
+              "score": { "type": "number" },
+              "credits": { "type": "number" }
+            }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "semester", "gpa"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of student profiles"
+    },
+    "/results/{resultId}": {
+      "schema": "Result",
+      "description": "Collection of academic results"
+    }
+  }
+}
